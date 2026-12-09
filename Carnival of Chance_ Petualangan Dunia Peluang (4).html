@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<title>Carnival of Chance: Petualangan Dunia Peluang</title>
+<meta name="claude:search" content="Game edukasi matematika 2D side-scrolling bergaya platformer tentang peluang. Pemain berjalan, berlari, melompat, mengumpulkan koin, dan masuk ke wahana karnaval untuk belajar materi, mengerjakan 10 soal, dan mengisi refleksi. Mirip game platformer klasik.">
+<style>
+:root{color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{margin:0;height:100%;background:#1b1033;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+#g{max-width:900px;margin:0 auto;height:100%;display:flex;flex-direction:column;position:relative}
+#h{display:flex;gap:8px;justify-content:center;padding:6px;color:#fff;font-weight:700;font-size:15px;flex-wrap:wrap}
+#h span{background:#ffffff22;border-radius:12px;padding:3px 10px}
+canvas{width:100%;aspect-ratio:2/1;display:block;background:#8fd3ff;max-height:62vh}
+#ctl{flex:1;display:flex;justify-content:space-between;align-items:center;padding:8px 12px;user-select:none;-webkit-user-select:none;touch-action:none}
+.pad{display:flex;gap:10px}
+.k{width:68px;height:68px;border-radius:50%;border:3px solid #fff;background:#ffffff33;color:#fff;font-size:26px;touch-action:none}
+.k:active{background:#ffd93d88}
+#M{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:30;padding:10px}
+.b{background:#fff;color:#222;max-width:640px;width:100%;max-height:88vh;overflow:auto;border-radius:18px;padding:16px 18px;box-sizing:border-box;line-height:1.5;font-size:15px}
+.b h2{margin:0 0 8px;color:#c2185b}.b{animation:pop .35s}@keyframes pop{from{transform:scale(.7) translateY(30px);opacity:0}}@keyframes sp{to{transform:rotateX(360deg) rotateY(360deg)}}.sp{animation:sp .5s linear infinite}#dr{display:block;perspective:200px}
+.b table{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}.b td,.b th{border:1px solid #bbb;padding:5px}.b th{background:#ffe1ef}
+.btn{background:#ff4f9a;color:#fff;border:0;border-radius:12px;padding:10px 18px;font-size:16px;font-weight:700;margin-top:10px;cursor:pointer}
+.o{display:block;width:100%;text-align:left;margin:6px 0;padding:10px;border:2px solid #ccc;border-radius:10px;background:#f7f7ff;font-size:15px;color:#222;cursor:pointer}
+.o.ok{background:#c8f7c5;border-color:#2e9e3e}.o.no{background:#ffd0d0;border-color:#d33}
+.box{background:#fff4c9;border-left:5px solid #ffb300;padding:8px 10px;border-radius:8px;margin:8px 0}
+textarea{width:100%;box-sizing:border-box;border:2px solid #ccc;border-radius:8px;padding:6px;font:inherit;color:#222;background:#fff}
+.em{font-size:34px;background:none;border:2px solid transparent;border-radius:10px;cursor:pointer}.em.on{border-color:#ff4f9a;background:#ffe1ef}
+#t{position:absolute;top:70px;left:50%;transform:translateX(-50%);background:#000b;color:#fff;padding:6px 14px;border-radius:14px;font-size:14px;display:none;z-index:5;text-align:center}
+#mn{position:fixed;inset:0;z-index:20;overflow:hidden}#mc{position:absolute;inset:0;width:100%;height:100%}
+#mt{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;padding-top:calc(env(safe-area-inset-top,0px) + 2.5vh);text-align:center;box-sizing:border-box;pointer-events:none}#mt>*{pointer-events:auto}
+#mt h1{margin:0;font-family:"Baloo 2","Trebuchet MS","Comic Sans MS",system-ui,sans-serif;font-weight:800;font-size:min(11vw,14vh);line-height:.95;background:linear-gradient(90deg,#ff4f9a,#ff9a3c,#ffd93d,#06d6a0,#4d96ff,#c77dff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #fff) drop-shadow(0 6px 0 #7b2cbf);animation:bn 2.4s ease-in-out infinite}
+@keyframes bn{50%{transform:translateY(-6px) rotate(-1deg)}}@keyframes fi{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}#mt{animation:fi 1.2s 2.6s both}@keyframes pl{50%{transform:scale(1.06)}}
+#sb{font-family:"Baloo 2","Trebuchet MS",system-ui,sans-serif;font-weight:800;font-size:min(5vw,5vh);color:#7b2cbf;background:#fff;border-radius:30px;padding:2px 18px;margin:10px 0 6px;box-shadow:0 3px 0 #7b2cbf}
+#mt em{font-style:normal;font-weight:700;color:#5b2a86;font-size:min(3.6vw,3.4vh);max-width:90vw;text-shadow:0 1px 0 #fff}
+#mb{display:grid;gap:10px;margin-top:2vh;width:min(340px,86vw)}@media (min-aspect-ratio:1/1){#mb{grid-template-columns:1fr 1fr;width:min(620px,70vw)}}
+.mbtn{background:linear-gradient(#ff8fc0,#ff4f9a);color:#fff;border:3px solid #fff;border-radius:40px;padding:12px 8px;font-size:min(4.2vw,2.6vh,17px);font-weight:800;box-shadow:0 5px 0 #b0236a;cursor:pointer;transition:transform .1s}
+.mbtn:hover{transform:scale(1.04) rotate(-1deg)}.mbtn:active{transform:translateY(4px) scale(.94);box-shadow:0 1px 0 #b0236a}
+#b0{background:linear-gradient(#ffe36b,#ff9a3c);color:#5a2a00;box-shadow:0 5px 0 #b5651d;animation:pl 1.2s infinite}
+#mu{position:absolute;right:6px;top:4px;background:none;border:0;font-size:22px;z-index:6}
+</style></head><body>
+<div id="g"><button id="mu">🔊</button>
+<div id="h"><span id="co">🪙 0</span><span id="st">⭐ 0/6</span><span id="sc">Skor 0</span></div>
+<canvas id="c" width="800" height="400"></canvas><div id="t"></div>
+<div id="ctl"><div class="pad"><button class="k" data-k="l">◀</button><button class="k" data-k="r">▶</button></div>
+<div class="pad"><button class="k" data-k="run" style="font-size:14px">LARI</button><button class="k" data-k="a">🔘</button><button class="k" data-k="j">⬆</button></div></div></div>
+<div id="mn"><canvas id="mc"></canvas><div id="mt"><h1>CARNIVAL<br>OF CHANCE</h1><div id="sb">Petualangan Dunia Peluang</div><em>“Explore, Play, Learn, and Discover the World of Probability!”</em><div id="mb"><button class="mbtn" id="b0" onclick="start()">▶ START ADVENTURE</button><button class="mbtn" onclick="info(1)">📖 HOW TO PLAY</button><button class="mbtn" onclick="info(2)">🎯 LEARNING OBJECTIVES</button><button class="mbtn" onclick="tg(this)">⚙ SETTINGS (SOUND ON)</button></div></div></div>
+<div id="M"></div>
+<script>
+const C=document.getElementById('c'),X=C.getContext('2d'),M=document.getElementById('M'),W=4300,G=340;
+let S={done:0,coins:0,score:0},got=new Set(),modal=1,cam=0,t=0,jb=0,k={},mute=0,ac=null,qi=0,qc=0,emo='😊';
+try{let s=JSON.parse(localStorage.getItem('coc'));if(s){S=s;got=new Set(s.got||[])}}catch(e){}
+function sv(){try{localStorage.setItem('coc',JSON.stringify({...S,got:[...got]}))}catch(e){}}
+const ST=[{x:250,e:'🎪',n:'Carnival Gate',c:'#ff6b6b'},{x:950,e:'🎲',n:'Dice House',c:'#4d96ff'},{x:1650,e:'🎡',n:'Wheel of Fortune',c:'#ffb703'},{x:2350,e:'🎯',n:'Magic Booth',c:'#06d6a0'},{x:3050,e:'🎁',n:'Prize House',c:'#c77dff'},{x:3750,e:'🌸',n:'Reflection Garden',c:'#ff7eb6'}];
+const sol=[[0,G,1300,60],[1390,G,1290,60],[2770,G,W-2770,60],[420,270,100,16],[600,225,90,16],[1100,265,120,16],[1250,215,90,16],[1480,260,100,16],[1900,300,40,40],[2050,260,110,16],[2400,215,90,16],[2560,170,90,16],[2900,300,40,40],[2940,260,40,80],[3300,265,100,16],[3450,215,100,16],[3600,265,90,16],[700,300,40,40]];
+let coins=[],id=0;
+sol.slice(3).forEach(r=>{if(r[3]==16)for(let i=0;i<3;i++)coins.push({x:r[0]+r[2]/2-30+i*30,y:r[1]-30,id:id++})});
+[330,520,800,1000,1200,1560,1760,2000,2250,2450,2850,3150,3400,3850,4000].forEach(x=>coins.push({x,y:G-30,id:id++}));
+let en=[[500,620],[1000,1200],[1500,1800],[2100,2300],[2450,2600],[3100,3250],[3500,3700]].map(a=>({x:a[0],y:G-26,a:a[0],b:a[1],d:1,dead:0}));
+const p={x:60,y:200,w:28,h:36,vx:0,vy:0,g:0,f:1};
+function cp(){return S.done>0?ST[S.done-1].x+70:60}
+function resp(){p.x=cp();p.y=250;p.vy=0}
+function upS(){co.textContent='🪙 '+S.coins;st.textContent='⭐ '+S.done+'/6';sc.textContent='Skor '+S.score}
+function toast(m){const e=document.getElementById('t');e.textContent=m;e.style.display='block';clearTimeout(toast.i);toast.i=setTimeout(()=>e.style.display='none',2200)}
+function show(h){M.innerHTML='<div class=b>'+h+'</div>';M.style.display='flex';modal=1}
+function hide(){M.style.display='none';modal=0;upS()}
+/* audio */
+function snd(f,d=.12,ty='square',v=.05){if(!ac||mute)return;try{const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;g.gain.value=v;g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+const mel=[523,659,784,659,587,698,880,698,523,659,784,1047,988,784,659,587];let mi=0;
+function music(){setInterval(()=>{if(!mute&&!modal||!mute&&ac)snd(mel[mi%16]/2,.2,'triangle',.03);mi++},230)}
+document.getElementById('mu').onclick=()=>{mute=!mute;mu.textContent=mute?'🔇':'🔊'};
+/* input */
+const km={ArrowLeft:'l',a:'l',ArrowRight:'r',d:'r',Shift:'run'};
+addEventListener('keydown',e=>{if(km[e.key])k[km[e.key]]=1;if(modal)return;if([' ','ArrowUp','w'].includes(e.key)){jb=8;e.preventDefault()}if(e.key=='e'||e.key=='Enter')act()});
+addEventListener('keyup',e=>{if(km[e.key])k[km[e.key]]=0});
+document.querySelectorAll('.k').forEach(b=>{const n=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();if(n=='j')jb=8;else if(n=='a')act();else k[n]=1});['pointerup','pointerleave','pointercancel'].forEach(v=>b.addEventListener(v,()=>{if(n!='j'&&n!='a')k[n]=0}))});
+/* wahana */
+function near(){return ST.findIndex(s=>Math.abs(p.x+14-s.x)<70)}
+function act(){if(modal)return;const i=near();if(i<0){toast('Dekati wahana lalu tekan 🔘 / E');return}if(i>S.done){toast('🔒 Selesaikan wahana sebelumnya dulu!');return}snd(880,.15);open(i)}
+function nx(i,txt='Lanjutkan Perjalanan ➜'){return `<button class=btn onclick="fin(${i})">${txt}</button>`}
+function fin(i){if(S.done<=i){S.done=i+1;S.score+=20;toast('⭐ Bintang didapat! +20 skor');snd(1047,.3)}sv();hide()}
+function open(i){
+if(i==0)show(`<h2>🎪 Carnival Gate</h2><p>🤡 <i>Penjaga carnival: "Selamat datang, petualang! Misimu: kuasai dunia peluang!"</i></p><p><b>Welcome to Carnival of Chance!</b> Sebelum memulai petualangan, mari kenali tujuan pembelajaran kita.</p><p>Setelah pembelajaran, siswa diharapkan mampu:</p><ul><li>Memahami pengertian <b>peluang</b></li><li>Menentukan <b>ruang sampel</b> dan <b>titik sampel</b></li><li>Menentukan banyak anggota ruang sampel</li><li>Menghitung peluang suatu kejadian dengan rumus P(A) = n(A)/n(S)</li><li>Membedakan kejadian <b>pasti, mungkin, dan mustahil</b></li><li>Menyelesaikan permasalahan sehari-hari yang berkaitan dengan peluang</li></ul><div class=box>Petunjuk: ◀ ▶ jalan, LARI untuk berlari, ⬆ lompat, 🔘 masuk wahana. Injak jamur 🍄 dari atas, jangan jatuh ke jurang!</div>`+nx(0));
+if(i==1)show(`<h2>🎲 Dice House</h2><p><b>Peluang</b> adalah ukuran kemungkinan terjadinya suatu kejadian.</p><p><b>Percobaan</b> = kegiatan yang menghasilkan kemungkinan hasil tertentu.<br><b>Ruang sampel (S)</b> = himpunan semua hasil yang mungkin muncul.<br><b>Titik sampel</b> = setiap anggota/hasil dalam ruang sampel.<br><b>Kejadian (A)</b> = hasil tertentu yang menjadi perhatian.</p><div class=box>Contoh: melempar 1 dadu<br>S = {1, 2, 3, 4, 5, 6}, n(S) = 6<br>Titik sampelnya: 1, 2, 3, 4, 5, dan 6<br>Kejadian A (angka genap) = {2, 4, 6}, n(A) = 3, P(A) = 3/6 = 1/2</div><div class=box>Contoh: melempar 1 koin<br>S = {Angka, Gambar}, n(S) = 2</div><p style="text-align:center;font-size:44px" id=dr>🎲</p><p style="text-align:center"><button class=btn onclick="roll()">Lempar Dadu!</button></p>`+nx(1));
+if(i==2)show(`<h2>🎡 Wheel of Fortune</h2><div class=box style="text-align:center;font-size:20px"><b>P(A) = n(A) / n(S)</b></div><p>n(A) = banyak hasil yang diinginkan, n(S) = banyak semua hasil yang mungkin.</p><p><b>Contoh:</b> Dalam kantong ada 4 bola merah dan 6 bola biru. Satu bola diambil acak. Berapa peluang terambil bola merah?</p><p><b>Diketahui:</b> merah = 4, biru = 6, jadi n(S) = 4 + 6 = 10<br><b>Ditanya:</b> P(merah)<br><b>Jawab:</b> n(A) = 4<br>P(merah) = n(A)/n(S) = 4/10 = <b>2/5</b></p><p><b>Contoh 2:</b> Dadu dilempar sekali. Peluang muncul bilangan genap?<br><b>Diketahui:</b> S = {1,2,3,4,5,6}, n(S) = 6<br><b>Ditanya:</b> P(genap)<br><b>Jawab:</b> A = {2,4,6}, n(A) = 3, P(A) = 3/6 = <b>1/2</b></p><p style="text-align:center">Putar roda (4 merah, 6 biru):</p><div style="position:relative;width:150px;margin:14px auto"><div style="position:absolute;left:66px;top:-16px;font-size:20px">🔻</div><div id=wh style="width:150px;height:150px;border-radius:50%;background:conic-gradient(#ff4f6d 0 144deg,#4d96ff 144deg 360deg);transition:transform 3s cubic-bezier(.2,.8,.2,1);border:4px solid #fff;box-shadow:0 2px 8px #0005"></div></div><p style="text-align:center"><button class=btn onclick="spin()">🎡 Putar Roda!</button></p><p id=wr style="text-align:center;font-weight:700"></p>`+nx(2));
+if(i==3)show(`<h2>🎯 Magic Booth</h2><table><tr><th>Kejadian</th><th>Arti</th><th>Peluang</th><th>Contoh</th></tr><tr><td>Pasti</td><td>Pasti terjadi</td><td>P = 1</td><td>Muncul angka 1 sampai 6 saat melempar dadu biasa</td></tr><tr><td>Mungkin</td><td>Bisa terjadi, bisa tidak</td><td>0 &lt; P &lt; 1</td><td>Muncul angka 5 saat melempar dadu biasa</td></tr><tr><td>Mustahil</td><td>Tidak mungkin terjadi</td><td>P = 0</td><td>Muncul angka 7 saat melempar dadu biasa</td></tr></table><div class=box>Nilai peluang selalu antara 0 dan 1: 0 ≤ P(A) ≤ 1</div><p>Coba lempar dadu 12 kali:</p><button class=btn onclick="ev(0)">Muncul 1–6</button> <button class=btn onclick="ev(1)">Muncul 7</button> <button class=btn onclick="ev(2)">Muncul 5</button><div id=evr class=box style="font-size:22px">Tekan salah satu tombol 👆</div>`+nx(3));
+if(i==4){qi=0;qc=0;qz()}
+if(i==5)show(`<h2>🌸 Reflection Garden: Refleksi</h2>`+['Apa hal baru yang kamu pelajari dari petualangan ini?','Apakah kamu sudah memahami cara menentukan peluang suatu kejadian?','Bagian materi mana yang paling mudah kamu pahami?','Bagian materi mana yang masih sulit kamu pahami?','Bagaimana perasaanmu setelah menyelesaikan petualangan ini?'].map((q,j)=>`<p><b>${j+1}. ${q}</b><br><textarea rows=2 id=r${j}></textarea></p>`).join('')+`<p><b>Perasaanmu setelah bermain:</b><br>${['😍','😊','😐','😕'].map(e=>`<button class="em${e==emo?' on':''}" onclick="emo='${e}';open(5)">${e}</button>`).join('')}</p><button class=btn onclick="win()">Kirim Refleksi 🏆</button>`)}
+function roll(){let i=0;dr.classList.add('sp');const iv=setInterval(()=>{const n=1+Math.floor(Math.random()*6);dr.textContent='⚀⚁⚂⚃⚄⚅'[n-1];snd(200+n*60,.05);if(++i>10){clearInterval(iv);dr.classList.remove('sp');dr.textContent+=' = '+n+(n%2?' (ganjil)':' (genap)');snd(988,.2)}},80)}
+let wa=0;function spin(){wa+=1440+Math.random()*360;wh.style.transform='rotate('+wa+'deg)';snd(400,.1);setTimeout(()=>{const q=(360-wa%360)%360;wr.textContent=q<144?'🔴 Terambil bola MERAH (peluang 2/5)':'🔵 Terambil bola BIRU (peluang 3/5)';snd(988,.25)},3100)}
+function ev(k){let c=0,s='';for(let i=0;i<12;i++){const n=1+Math.floor(Math.random()*6),ok=k==0?1:k==1?n==7:n==5;c+=ok?1:0;s+='⚀⚁⚂⚃⚄⚅'[n-1]+' '}evr.innerHTML=s+'<br><b>Terjadi '+c+' dari 12 lemparan</b> '+['(selalu terjadi: pasti, P = 1)','(tidak pernah: mustahil, P = 0)','(kadang terjadi: mungkin, 0 < P < 1)'][k];snd(600+k*200,.15)}
+/* soal */
+const Q0=[[1,'Ruang sampel pada pelemparan satu dadu adalah {1, 2, 3, 4, 5, 6}.',['Benar','Salah'],0,'Dadu bersisi enam, jadi S = {1,2,3,4,5,6}.'],
+[1,'Pada pelemparan sebuah koin, banyak anggota ruang sampel adalah 3.',['Benar','Salah'],1,'Koin hanya punya Angka dan Gambar, jadi n(S) = 2.'],
+[1,'Peluang kejadian yang mustahil adalah 1.',['Benar','Salah'],1,'Kejadian mustahil memiliki peluang 0. Peluang 1 untuk kejadian pasti.'],
+[1,'Peluang muncul bilangan genap pada pelemparan satu dadu adalah 1/2.',['Benar','Salah'],0,'A = {2,4,6}, n(A) = 3, n(S) = 6, sehingga P = 3/6 = 1/2.'],
+[1,'Kejadian "matahari terbit dari timur" termasuk kejadian pasti.',['Benar','Salah'],0,'Kejadian ini selalu terjadi, sehingga peluangnya 1 (pasti).'],
+[0,'Banyak titik sampel pada pelemparan dua koin sekaligus adalah ....',['2','3','4','6','8'],2,'S = {AA, AG, GA, GG}, jadi ada 4 titik sampel.'],
+[0,'Peluang muncul bilangan prima pada pelemparan satu dadu adalah ....',['1/6','1/3','1/2','2/3','5/6'],2,'Prima = {2,3,5}, n(A) = 3. P = 3/6 = 1/2.'],
+[0,'Kotak berisi 3 kelereng merah, 5 biru, dan 2 hijau. Peluang terambil kelereng merah adalah ....',['3/10','1/3','3/5','1/2','1/5'],0,'n(S) = 3+5+2 = 10, n(A) = 3, sehingga P = 3/10.'],
+[0,'Munculnya mata dadu 7 pada pelemparan satu dadu termasuk kejadian ....',['pasti','mungkin','mustahil','sering terjadi','acak'],2,'Dadu hanya memiliki mata 1 sampai 6, jadi mata 7 tidak mungkin muncul (mustahil, P = 0).'],
+[0,'Nilai peluang suatu kejadian selalu berada pada ....',['-1 sampai 1','0 sampai 1','0 sampai 10','1 sampai 100','-10 sampai 10'],1,'Berlaku 0 ≤ P(A) ≤ 1.']];
+const Q=[[1,'Sebuah dadu memiliki enam titik sampel.',['Benar','Salah'],0,'Ruang sampel dadu S = {1,2,3,4,5,6}, jadi ada 6 titik sampel.'],
+[1,'Peluang muncul angka 7 pada pelemparan dadu biasa adalah 1/6.',['Benar','Salah'],1,'Angka 7 tidak ada pada dadu, sehingga kejadiannya mustahil dan peluangnya 0.'],
+[1,'Peluang muncul sisi gambar pada koin seimbang adalah 1/2.',['Benar','Salah'],0,'n(A) = 1 dan n(S) = 2, sehingga P = 1/2.'],
+[1,'Kejadian pasti memiliki nilai peluang 0.',['Benar','Salah'],1,'Kejadian pasti peluangnya 1. Peluang 0 untuk kejadian mustahil.'],
+[1,'Ruang sampel merupakan himpunan semua hasil yang mungkin terjadi.',['Benar','Salah'],0,'Itulah definisi ruang sampel.'],
+[0,'Sebuah dadu dilempar satu kali. Peluang muncul angka 4 adalah ....',['1/2','1/3','1/6','1/4','2/3'],2,'n(A) = 1, n(S) = 6, sehingga P = 1/6.'],
+[0,'Banyak titik sampel pada pelemparan sebuah koin satu kali adalah ....',['1','2','3','4','6'],1,'S = {Angka, Gambar}, jadi n(S) = 2.'],
+[0,'Sebuah kotak berisi 3 bola merah dan 2 bola biru. Peluang mengambil bola merah adalah ....',['1/5','2/5','3/5','4/5','5/5'],2,'n(S) = 3 + 2 = 5 dan n(A) = 3, sehingga P = 3/5.'],
+[0,'Peluang muncul bilangan genap pada pelemparan sebuah dadu adalah ....',['1/6','2/6','3/6','5/6','6/6'],2,'A = {2,4,6}, n(A) = 3, P = 3/6 = 1/2.'],
+[0,'Kejadian yang memiliki nilai peluang 1 disebut ....',['Kejadian mustahil','Kejadian mungkin','Kejadian acak','Kejadian pasti','Kejadian tidak pasti'],3,'Peluang 1 berarti pasti terjadi, disebut kejadian pasti.']];
+function qz(){if(qi>=10)return qend();const q=Q[qi];show(`<h2>🎁 Prize House</h2><p>Soal ${qi+1}/10 · ${q[0]?'Benar atau Salah':'Pilihan Ganda'} · Skor ${qc*10}</p><div style="background:#eee;border-radius:8px;height:10px"><div style="background:#ff4f9a;height:10px;border-radius:8px;width:${qi*10}%"></div></div><p><b>${q[1]}</b></p>`+q[2].map((o,i)=>`<button class=o onclick="ans(${i})">${q[0]?'':'ABCDE'[i]+'. '}${o}</button>`).join('')+'<div id=fb></div>')}
+function ans(i){const q=Q[qi],bs=document.querySelectorAll('.o');bs.forEach((b,j)=>{b.disabled=1;if(j==q[3])b.classList.add('ok')});let h;
+if(i==q[3]){bs[i].classList.add('ok');S.score+=10;S.coins++;qc++;snd(988,.2);h='<div class=box>🎉 Amazing! Jawabanmu benar! +10 poin dan +1 koin 🪙</div>'}
+else{bs[i].classList.add('no');snd(180,.3,'sawtooth');h='<div class=box>❌ Belum tepat. Jawaban benar: <b>'+(q[0]?q[2][q[3]]:'ABCDE'[q[3]]+'. '+q[2][q[3]])+'</b><br>Pembahasan: '+q[4]+'</div>'}
+fb.innerHTML=h+`<button class=btn onclick="qi++;qz()">${qi<9?'Soal Berikutnya ➜':'Lihat Hasil'}</button>`;sv();upS()}
+function qend(){show(`<h2>🎁 Hadiah Kamu!</h2><p style="font-size:44px;text-align:center">${qc>=8?'🏆':qc>=5?'🎖️':'🎈'}</p><p style="text-align:center">Benar <b>${qc}/10</b> soal. Kamu mendapat <b>${qc*10}</b> poin dan <b>${qc}</b> koin!</p>`+nx(4,'Ambil Hadiah & Lanjut ➜'))}
+function win(){const a=[0,1,2,3,4].map(j=>(document.getElementById('r'+j)||{}).value||'');S.done=6;S.score+=30;sv();snd(1047,.5);show(`<h2 style="text-align:center">🎉 SELAMAT! MISI SELESAI 🎉</h2><p style="text-align:center;font-size:56px">🏆</p><p style="text-align:center">Hebat! Kamu telah menyelesaikan Petualangan Dunia Peluang. Teruslah belajar dan jangan takut mencoba hal baru! Perasaanmu: ${emo}</p><table><tr><td>🪙 Koin</td><td>${S.coins}</td></tr><tr><td>⭐ Bintang</td><td>6/6</td></tr><tr><td>Skor total</td><td>${S.score}</td></tr></table><p style="text-align:center">Gelar: <b>${qc*10>=90?'MASTER OF CHANCE':qc*10>=70?'LUCKY EXPLORER':qc*10>=50?'CHANCE ADVENTURER':'BEGINNER EXPLORER'}</b> 🎪</p><p style="text-align:center;font-size:34px;animation:pl 1s infinite">🎆🎡🎇</p><p style="text-align:center"><button class=btn onclick="localStorage.removeItem('coc');location.reload()">PLAY AGAIN</button> <button class=btn onclick="location.reload()">BACK TO MAIN MENU</button></p>`)}
+/* update */
+function hitX(){for(const r of sol)if(p.x<r[0]+r[2]&&p.x+p.w>r[0]&&p.y<r[1]+r[3]&&p.y+p.h>r[1]){p.x=p.vx>0?r[0]-p.w:r[0]+r[2]}}
+function hitY(){p.g=0;for(const r of sol)if(p.x<r[0]+r[2]&&p.x+p.w>r[0]&&p.y<r[1]+r[3]&&p.y+p.h>r[1]){if(p.vy>0){p.y=r[1]-p.h;p.g=1}else p.y=r[1]+r[3];p.vy=0}}
+function upd(){t++;if(modal||mnOn)return;const sp=k.run?4.6:2.8,d=(k.r?1:0)-(k.l?1:0);p.vx=d*sp;if(d)p.f=d;
+if(jb>0&&p.g){p.vy=-12.8;p.g=0;snd(500,.15,'sine',.08)}jb--;p.vy=Math.min(p.vy+.62,14);
+p.x+=p.vx;hitX();p.y+=p.vy;hitY();p.x=Math.max(0,Math.min(W-p.w,p.x));if(p.g&&p.vx&&t%14==0)snd(110,.05,'triangle',.05);
+if(p.y>460){toast('Jatuh! Kembali ke checkpoint 😵');snd(150,.4,'sawtooth');resp()}
+for(const c of coins)if(!got.has(c.id)&&Math.abs(p.x+14-c.x)<20&&Math.abs(p.y+18-c.y)<28){got.add(c.id);S.coins++;S.score+=5;snd(1319,.1);upS();sv()}
+for(const e of en){if(e.dead)continue;e.x+=e.d*1.1;if(e.x<e.a||e.x>e.b)e.d*=-1;
+if(p.x<e.x+30&&p.x+p.w>e.x&&p.y<e.y+26&&p.y+p.h>e.y){if(p.vy>0&&p.y+p.h-e.y<20){e.dead=1;p.vy=-9;S.score+=5;snd(700,.12);upS()}else{toast('Aduh! Ditabrak jamur 🍄');snd(150,.4,'sawtooth');resp()}}}
+cam=Math.max(0,Math.min(W-800,p.x-300))}
+/* gambar */
+function ell(x,y,rx,ry,c){X.fillStyle=c;X.beginPath();X.ellipse(x,y,rx,ry,0,0,7);X.fill()}
+function draw(){const g=X.createLinearGradient(0,0,0,G);g.addColorStop(0,'#7ad0ff');g.addColorStop(1,'#ffe3f1');X.fillStyle=g;X.fillRect(0,0,800,400);
+ell(700,60,30,30,'#fff3a0');X.fillStyle='#fff';for(let i=0;i<8;i++){const x=((i*260-cam*.3)%2080+2080)%2080-150;ell(x,60+i%3*30,50,16,'#ffffffcc');ell(x+25,50+i%3*30,30,14,'#ffffffcc')}
+for(let i=0;i<4;i++){const cx=300+i*1000-cam*.5,r=75;X.strokeStyle='#ffffffcc';X.lineWidth=4;X.beginPath();X.arc(cx,210,r,0,7);X.stroke();for(let j=0;j<8;j++){const a=t/200+j*Math.PI/4,x=cx+Math.cos(a)*r,y=210+Math.sin(a)*r;X.beginPath();X.moveTo(cx,210);X.lineTo(x,y);X.stroke();X.fillStyle=['#ff6b6b','#ffd93d','#6bcb77','#4d96ff'][j%4];X.fillRect(x-8,y-6,16,13)}X.beginPath();X.moveTo(cx-40,G);X.lineTo(cx,210);X.lineTo(cx+40,G);X.stroke();
+const tx=800+i*1000-cam*.5;X.fillStyle='#fff';X.fillRect(tx-40,G-50,80,50);for(let j=0;j<4;j++){X.fillStyle=j%2?'#fff':'#ff4f6d';X.beginPath();X.moveTo(tx-50+j*25,G-50);X.lineTo(tx-25+j*25,G-50);X.lineTo(tx,G-90);X.fill()}}
+for(let i=0;i<16;i++){const x=((i*260-cam*.7)%1300+1300)%1300-100,y=90+Math.sin(t/40+i)*14+i%3*45;X.strokeStyle='#fff9';X.lineWidth=1;X.beginPath();X.moveTo(x,y+18);X.lineTo(x,y+55);X.stroke();ell(x,y,13,17,['#ff6b6b','#ffd93d','#6bcb77','#4d96ff','#c77dff'][i%5])}
+X.save();X.translate(-cam,0);
+const cx=4000;X.fillStyle='#e8d5ff';X.fillRect(cx,G-170,200,170);X.fillRect(cx-30,G-230,50,230);X.fillRect(cx+180,G-230,50,230);X.fillStyle='#c77dff';[[cx-30,50],[cx+180,50]].forEach(a=>{X.beginPath();X.moveTo(a[0]-6,G-230);X.lineTo(a[0]+a[1]/2,G-290);X.lineTo(a[0]+a[1]+6,G-230);X.fill()});X.fillStyle='#7b2cbf';X.beginPath();X.arc(cx+100,G,35,Math.PI,0);X.fill();X.font='34px serif';X.textAlign='center';X.fillText('🏰',cx+100,G-180);
+for(const s of sol){if(s[1]==G){X.fillStyle='#8b5a2b';X.fillRect(s[0],G,s[2],60);X.fillStyle='#4caf50';X.fillRect(s[0],G,s[2],10);X.fillStyle='#ff8fab';for(let x=s[0]+10;x<s[0]+s[2];x+=50)X.fillRect(x,G+14,18,4)}else{X.fillStyle='#ff9f1c';X.fillRect(s[0],s[1],s[2],s[3]);X.fillStyle='#ffd166';X.fillRect(s[0],s[1],s[2],5);X.strokeStyle='#b5651d';X.strokeRect(s[0],s[1],s[2],s[3])}}
+ST.forEach((s,i)=>{const lock=i>S.done,dn=i<S.done,x=s.x-45;X.fillStyle=lock?'#999':s.c;X.fillRect(x,G-95,90,95);X.fillStyle='#fff';X.fillRect(x+25,G-45,40,45);X.fillStyle=lock?'#666':'#222';X.beginPath();X.moveTo(x-8,G-95);X.lineTo(x+45,G-135);X.lineTo(x+98,G-95);X.fill();X.font='34px serif';X.textAlign='center';X.fillText(lock?'🔒':s.e,s.x,G-60);if(dn)X.fillText('⭐',s.x+36,G-100);X.font='bold 12px sans-serif';X.fillStyle='#222';X.fillText(s.n,s.x,G-142);if(near()==i&&!modal&&!lock){X.fillStyle='#fff';X.font='bold 13px sans-serif';X.fillText('Tekan 🔘 / E',s.x,G-160)}});
+for(const c of coins)if(!got.has(c.id)){ell(c.x,c.y,Math.abs(Math.cos(t/15+c.id))*7+2,8,'#ffd700');ell(c.x,c.y,2,5,'#fff5')}
+for(const e of en)if(!e.dead){X.fillStyle='#ff4d4d';X.beginPath();X.arc(e.x+15,e.y+14,15,Math.PI,0);X.fill();ell(e.x+9,e.y+5,3,3,'#fff');ell(e.x+21,e.y+8,3,3,'#fff');X.fillStyle='#f5deb3';X.fillRect(e.x+5,e.y+14,20,12);ell(e.x+11,e.y+19,2,2,'#222');ell(e.x+20,e.y+19,2,2,'#222')}
+human(X,p.x,p.y,p.f,p.vx&&p.g?Math.sin(t/3)*5:0,!p.g,1,0);
+X.restore()}
+let mnOn=1;const MC=document.getElementById('mc'),Y=MC.getContext('2d');
+function rs(){MC.width=innerWidth;MC.height=innerHeight}addEventListener('resize',rs);rs();
+const cf=Array.from({length:60},()=>({x:Math.random(),y:Math.random(),s:Math.random()*2+1,c:['#ff4f9a','#ffd93d','#4d96ff','#06d6a0','#c77dff'][Math.random()*5|0],r:Math.random()*6}));
+function human(c,x,y,f,w,air,sc,wv){c.save();c.translate(x+14,y);c.scale(f*sc,sc);
+const E=(a,b,rx,ry,k)=>{c.fillStyle=k;c.beginPath();c.ellipse(a,b,rx,ry,0,0,7);c.fill()},R=(a,b,ww,hh,k)=>{c.fillStyle=k;c.fillRect(a,b,ww,hh)};
+const arm=(ang,sl,sk)=>{c.save();c.translate(0,18);c.rotate(ang);R(-2.5,-2,5,5,sl);R(-2,3,4,8,sk);E(0,11.5,2.3,2.3,sk);c.restore()};
+const l1=air?-4:w,l2=air?5:-w;
+R(-14,17,7,12,'#ffb703');R(-14,17,7,3,'#fb8500');
+c.save();c.translate(-8,0);arm(air?-2.6:-w*.14,'#d94a76','#f0bf98');c.restore();
+R(-6+l1*.4,28,5,6,'#2f4a8a');R(1+l2*.4,28,5,6,'#2f4a8a');E(-3+l1*.4,35,4.5,2.3,'#fff');E(4+l2*.4,35,4.5,2.3,'#fff');
+R(-8,16,16,13,'#ff5e8a');R(-8,24,16,2,'#fff');R(-2,14,4,4,'#ffd2ae');
+c.save();c.translate(8,0);arm(wv?-2.5+Math.sin(t/5)*.5:air?-2.6:w*.14,'#ff5e8a','#ffd2ae');c.restore();
+E(0,8,9,9.5,'#ffd2ae');c.fillStyle='#3b2314';c.beginPath();c.arc(0,6.5,10,Math.PI,0);c.fill();E(-7.5,10,3,6,'#3b2314');E(4,-1,6.5,3,'#3b2314');
+E(-3,10.5,1.6,2.3,'#222');E(4,10.5,1.6,2.3,'#222');E(-2.5,9.7,.6,.6,'#fff');E(4.5,9.7,.6,.6,'#fff');E(-5.5,13,2,1.2,'#ff9aa2');E(7,13,2,1.2,'#ff9aa2');
+c.strokeStyle='#c2185b';c.lineWidth=1.3;c.beginPath();c.arc(.8,12.8,2.5,.2,Math.PI-.2);c.stroke();c.restore()}
+function human(c,x,y,f,w,air,sc,wv){c.save();c.translate(x+14,y);c.scale(f*sc,sc);
+const E=(a,b,rx,ry,k,r=0)=>{c.fillStyle=k;c.beginPath();c.ellipse(a,b,rx,ry,r,0,7);c.fill()},P=(p,k)=>{c.fillStyle=k;c.beginPath();p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.fill()};
+const L=(x0,y0,ag,ln,wd,k,sh)=>{c.save();c.translate(x0,y0);c.rotate(ag);c.fillStyle=k;c.fillRect(-wd/2,0,wd,ln);E(0,0,wd/2,wd/2,k);E(0,ln,wd/2,wd/2,k);if(sh)E(1.6,ln+.2,3.4,1.9,'#fff');c.restore()};
+const sw=air?0:w*.09,fa=air?-2.7:wv?-2.6+Math.sin(t/5)*.4:sw,ba=air?-2.3:-sw;
+L(-5,12.5,ba,11,3.4,'#e0a97e');L(-5,12.5,ba,6,3.9,'#c23a68');
+L(-2.5,23,air?.6:-sw*1.2,12.5,4.6,'#2a4075',1);
+c.fillStyle='#ffb703';c.fillRect(-9,12,4.5,10);
+L(2.5,23,air?-.5:sw*1.2,12.5,4.6,'#35508f',1);
+P([[-5.5,11.5],[5.5,11.5],[5,24],[-5,24]],'#ff5e8a');P([[1,11.5],[5.5,11.5],[5,24],[1,24]],'#e04476');P([[-2,11.5],[2,11.5],[0,17]],'#fff');c.fillStyle='#fff8';c.fillRect(-5,22.4,10,1.2);
+E(-1.5,4.8,5,5.6,'#3b2314');c.fillStyle='#f0bf98';c.fillRect(-1.6,9.5,3.2,3);E(0,5,4.3,5.2,'#ffd2ae');
+c.fillStyle='#3b2314';c.beginPath();c.ellipse(0,3.2,4.9,3.8,0,Math.PI,0);c.fill();E(2.5,1.2,3.2,1.4,'#3b2314',.4);E(-4,6,1.4,3.5,'#3b2314');
+E(.6,5.4,1.2,1.3,'#fff');E(3.2,5.4,1.2,1.3,'#fff');E(.8,5.4,.75,.95,'#2a1a10');E(3.4,5.4,.75,.95,'#2a1a10');
+c.strokeStyle='#3b2314';c.lineWidth=.5;c.beginPath();c.moveTo(-.4,3.9);c.lineTo(1.6,3.7);c.moveTo(2.4,3.7);c.lineTo(4.2,3.9);c.stroke();
+E(4.4,6.6,.6,.5,'#e8b48a');E(1.6,7.5,1.1,.6,'#ff9aa2');c.strokeStyle='#c2185b';c.lineWidth=.6;c.beginPath();c.arc(2.8,7.8,1.3,.2,Math.PI-.2);c.stroke();
+L(5,12.5,fa,11,3.4,'#ffd2ae');L(5,12.5,fa,6,3.9,'#ff5e8a');c.restore()}
+function info(n){show((n==1?'<h2>📖 Petunjuk Permainan</h2><ul><li>◀ ▶ (atau ← → / A D): berjalan</li><li>LARI (atau Shift): berlari</li><li>⬆ (atau Spasi / W): melompat</li><li>🔘 (atau E / Enter): masuk wahana</li><li>Kumpulkan koin 🪙, injak jamur 🍄, hindari jurang</li><li>Kunjungi 6 wahana secara berurutan</li></ul>':'<h2>🎯 Tujuan Pembelajaran</h2><ol><li>Memahami pengertian peluang suatu kejadian</li><li>Menentukan ruang sampel dan titik sampel</li><li>Menentukan banyaknya anggota ruang sampel</li><li>Menghitung peluang suatu kejadian</li><li>Membedakan kejadian pasti, mungkin, dan mustahil</li><li>Menyelesaikan permasalahan sehari-hari tentang peluang</li></ol>')+'<button class=btn onclick="hide()">Tutup</button>')}
+function tg(b){mute=!mute;b.textContent=mute?'🔇 SETTINGS (SOUND OFF)':'⚙ SETTINGS (SOUND ON)';mu.textContent=mute?'🔇':'🔊'}
+function drawMenu(){const w=MC.width,h=MC.height,u=Math.min(w,h*1.5),L=w>h,gy=h*.86,e=1-Math.pow(1-Math.min(1,t/300),3);Y.save();Y.translate(w/2,gy);Y.scale(1.5-.5*e,1.5-.5*e);Y.translate(-w/2,-gy);
+const g=Y.createLinearGradient(0,0,0,h);g.addColorStop(0,'#a99bff');g.addColorStop(.5,'#ffc2e2');g.addColorStop(1,'#ffe5c4');Y.fillStyle=g;Y.fillRect(0,0,w,h);
+for(let i=0;i<40;i++){Y.globalAlpha=.4+.6*Math.abs(Math.sin(t/25+i));Y.fillStyle='#fff';Y.fillRect(i*97%w,i*53%(h*.4),2.5,2.5)}Y.globalAlpha=1;
+for(let i=0;i<5;i++){const x=((i*u*.5+t*.4)%(w+u*.5))-u*.25,y=h*(.1+i%3*.09);Y.fillStyle='#ffffffcc';for(const[a,b,r]of[[0,0,.06],[.05,-.01,.045],[-.05,.01,.04]]){Y.beginPath();Y.ellipse(x+a*u,y+b*u,r*u*1.3,r*u*.8,0,0,7);Y.fill()}}
+const ty=x=>gy-u*.12-Math.abs(Math.sin(x/u*5))*u*.16;Y.strokeStyle='#ff7eb6';Y.lineWidth=5;Y.beginPath();for(let x=0;x<=w;x+=8)x?Y.lineTo(x,ty(x)):Y.moveTo(x,ty(x));Y.stroke();Y.lineWidth=2;Y.strokeStyle='#ffffff88';for(let x=0;x<w;x+=u*.05){Y.beginPath();Y.moveTo(x,ty(x));Y.lineTo(x,gy);Y.stroke()}
+const q=(t*3)%w;Y.fillStyle='#ffd93d';Y.fillRect(q-12,ty(q)-14,24,12);
+const wx=L?w*.74:w*.66,wy=gy-u*.3,r=u*.24;Y.strokeStyle='#fff';Y.lineWidth=4;Y.beginPath();Y.arc(wx,wy,r,0,7);Y.stroke();Y.beginPath();Y.arc(wx,wy,r*.6,0,7);Y.stroke();
+for(let i=0;i<12;i++){const a=t/300+i*Math.PI/6,x=wx+Math.cos(a)*r,y=wy+Math.sin(a)*r;Y.beginPath();Y.moveTo(wx,wy);Y.lineTo(x,y);Y.stroke();Y.fillStyle=['#ff4f9a','#ffd93d','#06d6a0','#4d96ff'][i%4];Y.beginPath();Y.arc(x,y+6,u*.022,0,7);Y.fill()}
+for(let i=0;i<24;i++){const a=i*Math.PI/12;Y.fillStyle=(i+(t/15|0))%2?'#fff7a0':'#ff9ad0';Y.beginPath();Y.arc(wx+Math.cos(a)*r,wy+Math.sin(a)*r,4,0,7);Y.fill()}
+Y.strokeStyle='#fff';Y.lineWidth=5;Y.beginPath();Y.moveTo(wx-r*.5,gy);Y.lineTo(wx,wy);Y.lineTo(wx+r*.5,gy);Y.stroke();
+Y.fillStyle='#9be58f';Y.fillRect(0,gy,w,h-gy);Y.fillStyle='#ff9ad0';for(let x=-(t%60);x<w;x+=60)Y.fillRect(x,gy,30,8);
+Y.textAlign='center';Y.font=u*.2+'px serif';Y.fillText('🎠',L?w*.08:w*.15,gy+4);Y.font=u*.05+'px serif';for(let i=0;i<3;i++)Y.fillText('🐴',(L?w*.08:w*.15)+(i-1)*u*.055,gy-u*.07+Math.sin(t/10+i*2)*6);if(L){Y.font=u*.18+'px serif';Y.fillText('🏰',w*.5,gy+4)}
+const s=h*.2/36,fx=L?w*.28:w*.38,wk=t<300,cx=wk?fx-(1-t/300)*w*.35:fx,bob=wk?0:Math.sin(t/12)*2;Y.fillStyle='#0002';Y.beginPath();Y.ellipse(cx,gy+3,12*s,3*s,0,0,7);Y.fill();human(Y,cx-14,gy-37*s+bob,1,wk?Math.sin(t/4)*5:0,0,s,!wk);
+for(let i=0;i<w/30;i++){const bx=i*30,by=h*.012+Math.sin(bx/80)*8;Y.fillStyle=['#ff4f9a','#ffd93d','#4d96ff','#06d6a0'][i%4];Y.beginPath();Y.moveTo(bx,by);Y.lineTo(bx+22,by);Y.lineTo(bx+11+Math.sin(t/8+i)*3,by+22);Y.fill()}
+for(let k2=0;k2<3;k2++){const tt=t+k2*70,ph=tt%210,n=tt/210|0,fx2=w*(.2+.3*k2+.06*Math.sin(k2*9+n)),fy=h*(.16+.08*((k2+n)%3));if(ph<80){for(let a=0;a<16;a++){const an=a*Math.PI/8,rr=ph*u*.0014;Y.globalAlpha=1-ph/80;Y.fillStyle=['#ff4f9a','#ffd93d','#4d96ff','#fff'][(k2+a)%4];Y.beginPath();Y.arc(fx2+Math.cos(an)*rr*60/6,fy+Math.sin(an)*rr*60/6+ph*.15,3,0,7);Y.fill()}Y.globalAlpha=1}}
+for(let i=0;i<9;i++){const bx=w*(i+.5)/9+Math.sin(t/50+i)*14,by=h-((t*.7+i*h*.23)%(h+120))+60;Y.strokeStyle='#fff9';Y.lineWidth=1.5;Y.beginPath();Y.moveTo(bx,by+u*.04);Y.lineTo(bx+Math.sin(t/30+i)*6,by+u*.12);Y.stroke();Y.fillStyle=['#ff6b9d','#ffd93d','#6bcb77','#4d96ff','#c77dff'][i%5];Y.beginPath();Y.ellipse(bx,by,u*.03,u*.04,0,0,7);Y.fill()}
+for(const c of cf){const x=c.x*w+Math.sin(t/30+c.r)*12,y=(c.y*h+t*c.s)%h;Y.save();Y.translate(x,y);Y.rotate(t/15+c.r);Y.fillStyle=c.c;Y.fillRect(-3,-2,7,4);Y.restore()}Y.restore()}
+function loop(){upd();if(mnOn)drawMenu();else draw();requestAnimationFrame(loop)}
+function start(){try{ac=new(window.AudioContext||window.webkitAudioContext)();if(!music.on){music.on=1;music()}}catch(e){}mn.style.display='none';mnOn=0;resp();hide();upS();snd(660,.2)}
+show(`<h2 style="text-align:center">🎪 CARNIVAL OF CHANCE</h2><p style="text-align:center"><b>Petualangan Dunia Peluang</b></p><p style="text-align:center;font-size:40px">🎡 🎲 🎈 🍄 🏰</p><p>Jelajahi karnaval, kumpulkan koin 🪙, masuki 6 wahana, dan jadilah <b>Master Peluang</b>!</p><p><b>Kontrol:</b> ← → / A D jalan · Shift berlari · Spasi / W lompat · E / Enter masuk wahana. Di HP pakai tombol di layar.</p><p style="text-align:center"><button class=btn onclick="start()">${S.done>0?'Lanjutkan Petualangan':'Mulai Main'} ▶</button></p>`);
+M.style.display='none';b0.textContent=S.done>0?'▶ CONTINUE ADVENTURE':'▶ START ADVENTURE';mn.addEventListener('pointerdown',()=>{if(!ac)try{ac=new(window.AudioContext||window.webkitAudioContext)();if(!music.on){music.on=1;music()}}catch(e){}});upS();resp();loop();
+</script></body></html>
